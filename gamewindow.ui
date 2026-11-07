@@ -14,7 +14,7 @@
    <string>GameWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="GameBoard" name="gameBoard" native="true">
+   <widget class="TicTacToeBoard" name="gameBoard" native="true">
     <property name="geometry">
      <rect>
       <x>100</x>
@@ -84,9 +84,9 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>GameBoard</class>
+   <class>TicTacToeBoard</class>
    <extends>QWidget</extends>
-   <header>view/gameboard.h</header>
+   <header>view/tictactoeboard.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

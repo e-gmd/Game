@@ -1,17 +1,10 @@
-#include "gameboard.h"
+#include "tictactoeboard.h"
 
-GameBoard::GameBoard(QWidget *parent)
-    : QWidget{parent}
-{
+
+TicTacToeBoard::TicTacToeBoard(QWidget *parent) : GameBoard{parent}{
+
     _rows=3;
     _columns=3;
-}
-
-
-void GameBoard::setBoardSize(int rows, int cols){
-
-    _rows=rows;
-    _columns=cols;
 
     auto* layout = new QGridLayout(this);
 
@@ -25,25 +18,21 @@ void GameBoard::setBoardSize(int rows, int cols){
 
             layout->addWidget(buttons[i][j], i, j);
 
-            connect(buttons[i][j], &QPushButton::clicked,this,
-                    [this, i, j]() {emit cellClicked(i, j);});
+            TicTacToeMove* move= new TicTacToeMove(i,j);
+
+            connect(buttons[i][j], &QPushButton::clicked,this,[this, move](){
+                emit cellClicked(move);
+            });
         }
     }
 }
 
-PlayerStyle getStyle(Player player){
 
-    const std::array<PlayerStyle, 3> styles = {{
-        {Qt::gray, ""},
-        {Qt::red, "X"},
-        {Qt::blue, "O"}
-    }};
+void TicTacToeBoard::setCell(Player player, Move* move){
 
-    return styles[static_cast<int>(player)];
-}
-
-
-void GameBoard::setCell(Player player, int row, int col){
+    TicTacToeMove* tmove = dynamic_cast<TicTacToeMove*>(move);
+    int row = tmove->row;
+    int col = tmove->col;
     buttons[row][col]->setEnabled(false);
 
     buttons[row][col]->setText(getStyle(player).symbol);
@@ -51,7 +40,7 @@ void GameBoard::setCell(Player player, int row, int col){
 }
 
 
-void GameBoard::reset(){
+void TicTacToeBoard::reset(){
     for (int i = 0; i < _rows; i++) {
         for (int j = 0; j < _columns; j++) {
 
@@ -62,7 +51,7 @@ void GameBoard::reset(){
     }
 }
 
-void GameBoard::lockAllCells(){
+void TicTacToeBoard::lockAllCells(){
     for (int i = 0; i < _rows; i++) {
         for (int j = 0; j < _columns; j++) {
 
@@ -70,3 +59,15 @@ void GameBoard::lockAllCells(){
         }
     }
 }
+
+PlayerStyle TicTacToeBoard::getStyle(Player player){
+
+    const std::array<PlayerStyle, 3> styles = {{
+        {Qt::gray, ""},
+        {Qt::red, "X"},
+        {Qt::blue, "O"}
+    }};
+
+    return styles[static_cast<int>(player)];
+}
+

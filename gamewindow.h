@@ -2,7 +2,7 @@
 #define GAMEWINDOW_H
 
 #include <QMainWindow>
-#include "controler/tictactoecontroler.h"
+#include "controler/gamecontroler.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -23,6 +23,6 @@ private slots :
 
 private:
     Ui::GameWindow *ui;
-    TicTacToeControler* _tController;
+    GameControler* _tController;
 };
 #endif // GAMEWINDOW_H

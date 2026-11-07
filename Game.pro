@@ -7,15 +7,16 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    controler/tictactoecontroler.cpp \
+    controler/gamecontroler.cpp \
     main.cpp \
     gamewindow.cpp \
     model/Power4/Power4.cpp \
     model/TicTacToe/TicTacToe.cpp \
-    view/gameboard.cpp
+    view/power4board.cpp \
+    view/tictactoeboard.cpp
 
 HEADERS += \
-    controler/tictactoecontroler.h \
+    controler/gamecontroler.h \
     gamewindow.h \
     model/Game.h \
     model/GameT.h \
@@ -24,7 +25,9 @@ HEADERS += \
     model/Power4/Power4.h \
     model/TicTacToe/TicTacToe.h \
     model/TicTacToe/TicTacToeMove.h \
-    view/gameboard.h
+    view/gameboard.h \
+    view/power4board.h \
+    view/tictactoeboard.h
 
 FORMS += \
     gamewindow.ui

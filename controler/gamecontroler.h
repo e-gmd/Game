@@ -1,21 +1,24 @@
-#ifndef TICTACTOECONTROLER_H
-#define TICTACTOECONTROLER_H
+#ifndef GAMECONTROLER_H
+#define GAMECONTROLER_H
 
 #include <QObject>
 #include "view/gameboard.h"
 #include "model/TicTacToe/TicTacToe.h"
+#include "model/Power4/Power4.h"
 #include <QLabel>
 
-class TicTacToeControler : public QObject
+enum GameType { TICTACTOE, POWER4 } ;
+
+class GameControler : public QObject
 {
     Q_OBJECT
 public:
-    TicTacToeControler(GameBoard* board, QPushButton* reset, QLabel* fLabel, QLabel* wLabel);
+    GameControler(GameBoard* board, QPushButton* reset, QLabel* fLabel, QLabel* wLabel, GameType type);
     void onResetButtonClick();
     void gameFinished();
 
 private slots:
-    void onCellClick(int row, int col);
+    void onCellClick(Move* move);
 
 private:
     GameBoard* _board;
@@ -28,4 +31,4 @@ private:
 
 };
 
-#endif // TICTACTOECONTROLER_H
+#endif // GAMECONTROLER_H

@@ -8,8 +8,7 @@ GameWindow::GameWindow(QWidget *parent)
 {
     qDebug() <<"Game Window created \n";
     ui->setupUi(this);
-    ui->gameBoard->setBoardSize(3, 3);
-    _tController = new TicTacToeControler(ui->gameBoard, ui->resetButton, ui->finishLabel, ui->winnerLabel);
+    _tController = new GameControler(ui->gameBoard, ui->resetButton, ui->finishLabel, ui->winnerLabel, TICTACTOE);
 
 }
 
