@@ -3,30 +3,27 @@
 
 #include <QObject>
 #include "view/gameboard.h"
-#include "model/TicTacToe/TicTacToe.h"
-#include "model/Power4/Power4.h"
 #include <QLabel>
 
-enum GameType { TICTACTOE, POWER4 } ;
 
 class GameControler : public QObject
 {
     Q_OBJECT
 public:
-    GameControler(GameBoard* board, QPushButton* reset, QLabel* fLabel, QLabel* wLabel, GameType type);
+    GameControler(GameBoard* board, QPushButton* reset, QLabel* fLabel, QLabel* wLabel);
     void onResetButtonClick();
     void gameFinished();
 
 private slots:
     void onCellClick(Move* move);
+    void onGameFinished(Player winner);
 
 private:
     GameBoard* _board;
-    std::unique_ptr<Game> _game;
     Player _current_player;
 
     QPushButton* _resetButton;
-    QLabel* _finishLabel;
+    QLabel* _warningLabel;
     QLabel* _winnerLabel;
 
 };

@@ -6,7 +6,7 @@
 #include "Game.h"
 
 
-template<unsigned int W, unsigned int H>
+template<unsigned int H, unsigned int W>
 class GameT  : public Game{
 public:
 
@@ -14,7 +14,6 @@ public:
     bool isFinished()const override;
 
     void start() override;
-
 
 protected:
     std::vector<std::vector<Player>> grid_;

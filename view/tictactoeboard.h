@@ -2,14 +2,14 @@
 #define TICTACTOEBOARD_H
 
 #include "gameboard.h"
-#include "model/TicTacToe/TicTacToeMove.h"
+#include "model/TicTacToe/TicTacToe.h"
 
 class TicTacToeBoard : public GameBoard
 {
 public:
     TicTacToeBoard(QWidget *parent = nullptr);
-    void setCell(Player player, Move * move) override;
-    void reset() override;
+    bool play(Player player, Move * move) override;
+    void start() override;
     void lockAllCells() override;
     PlayerStyle getStyle(Player player) override;
 

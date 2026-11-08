@@ -6,21 +6,21 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>403</width>
-    <height>462</height>
+    <width>788</width>
+    <height>516</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>GameWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="TicTacToeBoard" name="gameBoard" native="true">
+   <widget class="Power4Board" name="p4Board" native="true">
     <property name="geometry">
      <rect>
-      <x>100</x>
+      <x>70</x>
       <y>80</y>
-      <width>211</width>
-      <height>201</height>
+      <width>321</width>
+      <height>251</height>
      </rect>
     </property>
    </widget>
@@ -37,7 +37,7 @@
      <string>RESET</string>
     </property>
    </widget>
-   <widget class="QLabel" name="finishLabel">
+   <widget class="QLabel" name="warningLabel">
     <property name="geometry">
      <rect>
       <x>120</x>
@@ -63,13 +63,23 @@
      <string/>
     </property>
    </widget>
+   <widget class="TicTacToeBoard" name="tBoard" native="true">
+    <property name="geometry">
+     <rect>
+      <x>480</x>
+      <y>90</y>
+      <width>181</width>
+      <height>191</height>
+     </rect>
+    </property>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>403</width>
+     <width>788</width>
      <height>30</height>
     </rect>
    </property>
@@ -87,6 +97,12 @@
    <class>TicTacToeBoard</class>
    <extends>QWidget</extends>
    <header>view/tictactoeboard.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>Power4Board</class>
+   <extends>QWidget</extends>
+   <header>view/power4board.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

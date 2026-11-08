@@ -23,6 +23,7 @@ private slots :
 
 private:
     Ui::GameWindow *ui;
-    GameControler* _tController;
+    GameControler* _tControler;
+    GameControler* _p4Controler;
 };
 #endif // GAMEWINDOW_H

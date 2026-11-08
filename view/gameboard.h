@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QPushButton>
 #include <QLayout>
+#include <QLabel>
 #include "model/Game.h"
 #include "model/Move.h"
 
@@ -18,16 +19,17 @@ class GameBoard : public QWidget
     Q_OBJECT
 public:
     GameBoard(QWidget *parent = nullptr) : QWidget{parent}{}
-    //virtual void setBoardSize(int rows=3, int cols=3) = 0;
-    virtual void setCell(Player player, Move * move) = 0;
-    virtual void reset() = 0;
+    virtual bool play(Player player, Move * move) = 0;
+    virtual void start() = 0;
     virtual void lockAllCells() = 0;
     virtual PlayerStyle getStyle(Player player) = 0;
 
-
-
 signals:
     void cellClicked(Move * move);
+    void gameFinished(Player winner);
+
+protected:
+    std::unique_ptr<Game> _game;
 
 };
 

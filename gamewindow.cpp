@@ -8,7 +8,8 @@ GameWindow::GameWindow(QWidget *parent)
 {
     qDebug() <<"Game Window created \n";
     ui->setupUi(this);
-    _tController = new GameControler(ui->gameBoard, ui->resetButton, ui->finishLabel, ui->winnerLabel, TICTACTOE);
+    _tControler = new GameControler(ui->tBoard, ui->resetButton, ui->warningLabel, ui->winnerLabel);
+    _p4Controler = new GameControler(ui->p4Board, ui->resetButton, ui->warningLabel, ui->winnerLabel);
 
 }
 
@@ -21,7 +22,7 @@ GameWindow::~GameWindow()
 
 void GameWindow::on_resetButton_clicked()
 {
-    //qDebug() <<"test12test \n";
-    _tController->onResetButtonClick();
+    _tControler->onResetButtonClick();
+    _p4Controler->onResetButtonClick();
 }
 

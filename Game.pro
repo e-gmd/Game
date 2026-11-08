@@ -23,6 +23,7 @@ HEADERS += \
     model/GameT.inl \
     model/Move.h \
     model/Power4/Power4.h \
+    model/Power4/power4move.h \
     model/TicTacToe/TicTacToe.h \
     model/TicTacToe/TicTacToeMove.h \
     view/gameboard.h \

@@ -3,6 +3,8 @@
 
 TicTacToeBoard::TicTacToeBoard(QWidget *parent) : GameBoard{parent}{
 
+    _game=std::make_unique<TicTacToe>();
+
     _rows=3;
     _columns=3;
 
@@ -28,19 +30,32 @@ TicTacToeBoard::TicTacToeBoard(QWidget *parent) : GameBoard{parent}{
 }
 
 
-void TicTacToeBoard::setCell(Player player, Move* move){
+bool TicTacToeBoard::play(Player player, Move* move){
+
+    if(!_game->play(player,*move)){
+        return false;
+    }
 
     TicTacToeMove* tmove = dynamic_cast<TicTacToeMove*>(move);
     int row = tmove->row;
     int col = tmove->col;
-    buttons[row][col]->setEnabled(false);
 
+    buttons[row][col]->setEnabled(false);
     buttons[row][col]->setText(getStyle(player).symbol);
     buttons[row][col]->setStyleSheet(QString("background-color: %1;").arg(getStyle(Player(player)).color.name()));
+
+    if(_game->isFinished()){
+        lockAllCells();
+        emit gameFinished(_game->getWinner());
+    }
+
+    return true;
 }
 
 
-void TicTacToeBoard::reset(){
+void TicTacToeBoard::start(){
+    _game->start();
+
     for (int i = 0; i < _rows; i++) {
         for (int j = 0; j < _columns; j++) {
 
@@ -64,8 +79,8 @@ PlayerStyle TicTacToeBoard::getStyle(Player player){
 
     const std::array<PlayerStyle, 3> styles = {{
         {Qt::gray, ""},
-        {Qt::red, "X"},
-        {Qt::blue, "O"}
+        {Qt::darkRed, "X"},
+        {Qt::darkBlue, "O"}
     }};
 
     return styles[static_cast<int>(player)];

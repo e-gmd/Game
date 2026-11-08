@@ -5,9 +5,8 @@
 #include "GameT.h"
 
 
-template<unsigned int W, unsigned int H>
-
-bool GameT<W, H>::isFinished() const {
+template<unsigned int H, unsigned int W>
+bool GameT<H, W>::isFinished() const {
     if(getWinner()) return true;
     for(auto& row : grid_) {
         for(auto& cell : row) {
@@ -18,8 +17,8 @@ bool GameT<W, H>::isFinished() const {
     return true;
 }
 
-template<unsigned int W, unsigned int H>
-void GameT<W, H>::start() {
+template<unsigned int H, unsigned int W>
+void GameT<H, W>::start() {
     for(auto& row : grid_) {
         for(auto& cell : row)
             cell =EMPTY;
