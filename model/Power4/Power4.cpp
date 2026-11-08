@@ -42,14 +42,16 @@ bool Power4::play(Player player, Move& move) {
 
 Player Power4::getWinner() const {
     const int WIN_LENGTH = 4;
+    Player winner;
     for(int row = 0; row<grid_.size(); row++) {
         for(int col = 0; col<grid_[row].size(); col++) {
 
-            Player winner = grid_[row][col];
+            Player cell = grid_[row][col];
 
-            if(winner!= EMPTY) {
+            if(cell!= EMPTY) {
                 /**verification en bas*/
                 if(row + WIN_LENGTH <= grid_.size()) {
+                    winner = cell;
                     for(int i = 1; i < WIN_LENGTH; i++) {
                         if(winner !=grid_[row+i][col]){
                             winner = EMPTY;
@@ -60,6 +62,7 @@ Player Power4::getWinner() const {
                 }
                 /**verification à droite*/
                 if(col + WIN_LENGTH <= grid_[row].size()) {
+                    winner = cell;
                     for(int i =1; i < WIN_LENGTH; i++) {
                         if(winner !=grid_[row][col+i]){
                             winner = EMPTY;
@@ -70,6 +73,7 @@ Player Power4::getWinner() const {
                 }
                 /**verification en bas droite*******/
                 if(row + WIN_LENGTH <= grid_.size() && col + WIN_LENGTH <= grid_[row].size()) {
+                    winner = cell;
                     for(int i =1; i < WIN_LENGTH; i++) {
                         if(winner != grid_[row+i][col+i]){
                             winner = EMPTY;
@@ -80,6 +84,7 @@ Player Power4::getWinner() const {
                 }
                 /**verification en bas à gauche*******/
                 if(row + WIN_LENGTH <= grid_.size() && col >= WIN_LENGTH-1) {
+                    winner = cell;
                     for(int i =1; i<WIN_LENGTH; i++) {
                         if(winner !=grid_[row+i][col-i]){
                             winner = EMPTY;
@@ -93,3 +98,4 @@ Player Power4::getWinner() const {
     }
     return EMPTY;
 }
+
